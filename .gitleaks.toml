@@ -1,0 +1,24 @@
+# Gitleaks' default rules miss ordinary words used as passwords.
+# These rules add the places where this project has had them.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "connection-string-password"
+description = "Literal password in a connection string"
+regex = '''(?i)\b(?:password|pwd)=([^;"'\s${}<*]+)'''
+secretGroup = 1
+
+[[rules]]
+id = "yaml-literal-password"
+description = "Literal password in YAML; use a secrets reference"
+regex = '''(?im)^[ \t-]*[a-z0-9_]*password[ \t]*:[ \t]*["']?([^\s"'$#][^\s"'#]*)'''
+secretGroup = 1
+path = '''\.ya?ml$'''
+
+[[rules]]
+id = "mysql-cli-password"
+description = "Literal password on a mysql command line"
+regex = '''\bmysql(?:admin|dump)?\b[^\n]*?[ \t]-p([^\s$"'\\-][^\s"']*)'''
+secretGroup = 1
