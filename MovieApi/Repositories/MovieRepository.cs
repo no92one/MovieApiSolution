@@ -10,7 +10,8 @@ public class MovieRepository: IMovieRepository
 
     public MovieRepository(IConfiguration configuration)
     {
-        _connectionString = "Server=localhost;Port=3306;Database=movie_api;User ID=root;Password=kurslosenord;";
+        _connectionString = configuration.GetConnectionString("MovieDb")
+            ?? throw new InvalidOperationException("Connection string 'MovieDb' is not configured.");
     }
     
     public async Task<List<Movie>> GetMoviesAsync()
