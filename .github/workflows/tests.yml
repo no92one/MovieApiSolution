@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - dev
+      - publish # a merged pull request into publish arrives as a push
   pull_request:
     branches:
       - main
+      - publish
     types:
       - opened
       - synchronize
@@ -445,8 +447,8 @@ jobs:
   deploy:
     name: Deploy
     needs: [secret-scan, dependency-scan, sast, unit-tests, api-tests]
-    # Pushes only: never deploy code from an unmerged pull request.
-    if: github.event_name == 'push'
+    # Only when code lands on publish (a merge or direct push), never from a pull request.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/publish'
     uses: ./.github/workflows/deploy.yml
     secrets:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
