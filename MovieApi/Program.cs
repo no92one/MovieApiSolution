@@ -72,6 +72,8 @@ app.MapGet("/api/health/db", async (
     }
 });
 
+app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
+
 // Middleware
 app.UseRouting();
 app.UseSession();
